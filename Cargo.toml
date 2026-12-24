@@ -23,7 +23,7 @@ anvil3d-core = { path = "crates/core" }
 anvil3d-render = { path = "crates/render" }
 
 bytemuck = { version = "1.25", features = ["derive"] }
-eframe = { version = "0.38", default-features = false, features = ["default_fonts", "wgpu"] }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "wgpu", "x11", "wayland", "clipboard"] }
 egui = "0.38"
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 glam = { version = "0.34", features = ["serde", "bytemuck"] }
