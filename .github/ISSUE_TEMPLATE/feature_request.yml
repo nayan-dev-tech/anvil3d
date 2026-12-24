@@ -1,0 +1,36 @@
+name: Feature Request
+description: Propose a new tool, workflow improvement, graphics backend feature, or integration.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow
+      description: What are you trying to do in Anvil3D (or while embedding its crates in another app)?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how this should work, keeping low-end PC performance and ease of use in mind.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Subsystem / Crate
+      options:
+        - core (scene / undo / commands)
+        - render (wgpu / Vulkan / DX12 / Metal / OpenGL)
+        - modeling / booleans / UV
+        - paint (layers / PBR / baking)
+        - rig / skinning / IK
+        - anim (F-Curves / NLA / shape keys)
+        - io (glTF / OBJ / FBX / USD / .blend)
+        - mcp (native AI tool server)
+        - ui / UX / keymaps
+        - docs / benchmarks / packaging
+    validations:
+      required: true

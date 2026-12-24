@@ -1,0 +1,61 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/render",
+    "crates/modeling",
+    "crates/paint",
+    "crates/rig",
+    "crates/anim",
+    "crates/io",
+    "crates/mcp",
+    "crates/ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+anvil3d-core = { path = "crates/core" }
+anvil3d-render = { path = "crates/render" }
+
+bytemuck = { version = "1.25", features = ["derive"] }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "wgpu"] }
+egui = "0.38"
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+glam = { version = "0.34", features = ["serde", "bytemuck"] }
+log = "0.4"
+pollster = "1.0"
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+smallvec = { version = "1.16", features = ["serde"] }
+thiserror = "2.0"
+wgpu = { version = "30.0", default-features = false, features = ["wgsl", "vulkan", "dx12", "metal", "gles", "std", "parking_lot"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "allow"
+panic_in_result_fn = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 2

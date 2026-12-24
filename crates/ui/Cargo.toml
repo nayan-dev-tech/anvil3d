@@ -1,0 +1,22 @@
+[package]
+name = "anvil3d-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "anvil3d"
+path = "src/main.rs"
+
+[dependencies]
+anvil3d-core.workspace = true
+anvil3d-render.workspace = true
+eframe.workspace = true
+egui.workspace = true
+glam.workspace = true
+log.workspace = true
+wgpu.workspace = true
+
+[lints]
+workspace = true

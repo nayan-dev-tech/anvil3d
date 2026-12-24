@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Roadmap & Architecture Discussion
+    url: https://github.com/nayan-dev-tech/anvil3d/blob/main/PLAN.md
+    about: Check the milestone roadmap (M1–M14) and Blender 4.2 parity matrix before requesting features.
+  - name: Security Vulnerability Report
+    url: https://github.com/nayan-dev-tech/anvil3d/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.

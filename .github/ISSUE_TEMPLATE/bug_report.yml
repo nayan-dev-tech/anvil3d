@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a crash, rendering glitch, lag, or unexpected behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `anvil3d --backend auto`
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: System & GPU Specs
+      description: Paste output from `anvil3d --bench` if possible.
+      placeholder: |
+        OS: Windows 10 / Ubuntu 24.04 / macOS 15
+        CPU: Intel Core i7-3770
+        RAM: 8 GB
+        GPU & Driver: Intel HD Graphics 4000 (OpenGL 4.0)
+        Backend used: auto / gl / dx12 / vulkan / metal
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Screenshots
+      render: text
